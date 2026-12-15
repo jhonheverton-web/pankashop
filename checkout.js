@@ -14,7 +14,3 @@ var CHECKOUT={
   "cortina-led-1": "", // Cortina de LED 3x3m Panka - 1 cortina
   "cortina-led-2": "", // Cortina de LED 3x3m Panka - 2 cortinas
 };
-addEventListener('DOMContentLoaded',function(){var f=document.getElementById('pkForm'),b=document.querySelectorAll('.pk-buy');
-function u(){return CHECKOUT[f.elements.id.value]||''}
-function r(){b.forEach(function(x){x.disabled=!u();if(x.id)x.textContent=u()?'COMPRAR AGORA':'VENDAS EM BREVE';else x.firstChild.nodeValue=(u()?'COMPRAR AGORA':'VENDAS EM BREVE')+' · '})}
-f.addEventListener('change',r);f.addEventListener('submit',function(e){e.preventDefault();if(u())location.href=u()});r()});

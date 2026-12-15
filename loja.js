@@ -1,0 +1,10 @@
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(e.target.classList.contains('mn'))$('.mn').classList.remove('on');if(!t)return;var a=t.dataset.a;
+if(a=='menu')$('.mn').classList.add('on');if(a=='fecha')$('.mn').classList.remove('on');if(a=='busca'){var b=$('.bm .bs');b.classList.toggle('on');if(b.classList.contains('on'))b.querySelector('input').focus()}
+if(a=='foto'){$('.gm img').src=t.dataset.s;$$('.th button').forEach(function(x){x.setAttribute('aria-current',x===t)})}
+if(a=='q'){var i=$('[name=quantity]');i.value=Math.min(20,Math.max(1,(+i.value||1)+ +t.dataset.n))}if(a=='sl')sl(+t.dataset.n)});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')$('.mn').classList.remove('on')});
+function sl(n){$$('.he a').forEach(function(x,i){x.classList.toggle('on',i==n)});$$('.dt button').forEach(function(x,i){x.setAttribute('aria-current',i==n)})}
+var gr=$('.gr');if(gr){var nz=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()},q=new URLSearchParams(location.search).get('q')||'',k=0;gr.querySelectorAll('a').forEach(function(a){a.hidden=nz(a.textContent).indexOf(nz(q.trim()))<0;if(!a.hidden)k++});if(q){$$('[name=q]').forEach(function(i){i.value=q});$('.hd h1').textContent='Resultados para "'+q+'"';$('.he').hidden=true;$('.he').style.display='none';$('.nd').hidden=k>0}}
+var f=$('#f');if(f){var u=function(){return (window.CHECKOUT||{})[f.elements.id.value]||''},r=function(){var o=f.querySelector('[name=id]:checked').dataset;$('#p').textContent=o.p;$('#e').textContent=o.e;$$('.by').forEach(function(b){b.disabled=!u();b.lastElementChild.textContent=u()?'COMPRAR AGORA':'VENDAS EM BREVE'})};
+f.addEventListener('change',r);f.addEventListener('submit',function(e){e.preventDefault();if(u())location.href=u()});r();var s=function(){$('.fx').classList.toggle('on',$('#b').getBoundingClientRect().bottom<0)};addEventListener('scroll',s,{passive:true});s()}
